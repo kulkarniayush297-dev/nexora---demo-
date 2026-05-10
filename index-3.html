@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Misty Peaks Homestay — Mahabaleshwar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --forest: #1a2e1a;
+      --moss: #2d4a2d;
+      --sage: #7a9e6e;
+      --mist: #c8d8c0;
+      --cream: #f5f0e8;
+      --warm: #e8dcc8;
+      --gold: #c4a35a;
+      --text: #2a1f0f;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 36px; width: 100%; z-index: 100;
+      padding: 1.2rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(245, 240, 232, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196,163,90,0.2);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--forest); letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--gold); font-style: italic; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--moss);
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-btn {
+      background: var(--forest); color: var(--cream);
+      border: none; padding: 0.6rem 1.4rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.8rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.3s;
+    }
+    .nav-btn:hover { background: var(--gold); }
+
+    /* HERO */
+    .hero {
+      height: 100vh; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, #1a2e1a 0%, #2d4a2d 40%, #4a6b3a 70%, #7a9e6e 100%);
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(122,158,110,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(196,163,90,0.15) 0%, transparent 50%);
+    }
+    /* Animated mist */
+    .mist-layer {
+      position: absolute; bottom: 0; left: -10%; right: -10%;
+      height: 40%; 
+      background: linear-gradient(to top, rgba(200,216,192,0.4) 0%, transparent 100%);
+      animation: mistFloat 8s ease-in-out infinite alternate;
+    }
+    @keyframes mistFloat {
+      0% { transform: translateY(0) scaleX(1); opacity: 0.4; }
+      100% { transform: translateY(-20px) scaleX(1.05); opacity: 0.6; }
+    }
+    /* Mountain silhouettes */
+    .mountains {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 55%;
+    }
+    .mountain {
+      position: absolute; bottom: 0;
+      border-left: solid transparent;
+      border-right: solid transparent;
+      border-bottom: solid;
+    }
+    .m1 { border-left-width: 180px; border-right-width: 180px; border-bottom-width: 300px; border-bottom-color: rgba(26,46,26,0.9); left: -5%; }
+    .m2 { border-left-width: 220px; border-right-width: 220px; border-bottom-width: 380px; border-bottom-color: rgba(30,52,30,0.85); left: 10%; }
+    .m3 { border-left-width: 260px; border-right-width: 260px; border-bottom-width: 420px; border-bottom-color: rgba(45,74,45,0.8); left: 30%; }
+    .m4 { border-left-width: 200px; border-right-width: 200px; border-bottom-width: 350px; border-bottom-color: rgba(40,68,40,0.85); right: 15%; }
+    .m5 { border-left-width: 150px; border-right-width: 150px; border-bottom-width: 280px; border-bottom-color: rgba(26,46,26,0.9); right: -3%; }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 0 2rem;
+      animation: fadeUp 1.2s ease forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      border: 1px solid rgba(196,163,90,0.4);
+      padding: 0.4rem 1.2rem;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--cream); margin-bottom: 0.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--mist); }
+    .hero-sub {
+      font-size: 1rem; color: rgba(200,216,192,0.8);
+      margin-bottom: 2.5rem; font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--forest);
+      border: none; padding: 0.9rem 2.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--cream); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--cream);
+      border: 1px solid rgba(200,216,192,0.5);
+      padding: 0.9rem 2.2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: all 0.3s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .scroll-hint {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(200,216,192,0.6); font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; z-index: 2;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint::after {
+      content: ''; width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(200,216,192,0.5), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--forest);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat {
+      padding: 1.8rem 2rem; text-align: center;
+      border-right: 1px solid rgba(122,158,110,0.2);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 300;
+      color: var(--gold); display: block;
+    }
+    .stat-label {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--mist);
+      margin-top: 0.3rem;
+    }
+
+    /* SECTION SHARED */
+    section { padding: 6rem 3rem; }
+    .section-tag {
+      font-size: 0.7rem; letter-spacing: 0.25em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1rem; display: block;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300; line-height: 1.2;
+      color: var(--forest); margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--sage); }
+
+    /* ABOUT */
+    .about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .about-img {
+      position: relative;
+      background: linear-gradient(135deg, var(--moss), var(--forest));
+      height: 480px;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .about-img::before {
+      content: '🏡';
+      font-size: 8rem; opacity: 0.15;
+    }
+    .about-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(26,46,26,0.6), transparent);
+    }
+    .about-img-label {
+      position: absolute; bottom: 1.5rem; left: 1.5rem;
+      color: var(--cream);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic;
+    }
+    .img-accent {
+      position: absolute; top: -1rem; right: -1rem;
+      width: 120px; height: 120px;
+      border: 2px solid var(--gold);
+      z-index: -1;
+    }
+    .about-text p {
+      font-size: 1rem; line-height: 1.9;
+      color: #4a3828; margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1rem; margin-top: 2rem;
+    }
+    .feature-item {
+      display: flex; align-items: center; gap: 0.8rem;
+      font-size: 0.85rem; color: var(--moss); font-weight: 500;
+    }
+    .feature-icon {
+      width: 32px; height: 32px;
+      background: var(--mist); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; flex-shrink: 0;
+    }
+
+    /* ROOMS */
+    .rooms-section { background: var(--forest); }
+    .rooms-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+    .rooms-header .section-title { color: var(--cream); }
+    .rooms-header p { color: var(--mist); font-weight: 300; }
+    .rooms-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; max-width: 1200px; margin: 0 auto;
+    }
+    .room-card {
+      position: relative; overflow: hidden;
+      cursor: pointer;
+    }
+    .room-img {
+      height: 340px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      transition: transform 0.6s ease;
+    }
+    .room-card:hover .room-img { transform: scale(1.05); }
+    .r1 .room-img { background: linear-gradient(135deg, #2d4a2d, #4a6b3a); }
+    .r2 .room-img { background: linear-gradient(135deg, #3a3020, #6b5a30); }
+    .r3 .room-img { background: linear-gradient(135deg, #1a2e2e, #2d4a4a); }
+    .room-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+      padding: 2rem;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      transition: background 0.3s;
+    }
+    .room-card:hover .room-overlay { background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.2) 60%); }
+    .room-price {
+      font-size: 0.7rem; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+    .room-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300;
+      color: var(--cream); margin-bottom: 0.5rem;
+    }
+    .room-desc { font-size: 0.8rem; color: var(--mist); font-weight: 300; }
+    .room-amenities {
+      display: flex; gap: 0.8rem; margin-top: 1rem; flex-wrap: wrap;
+    }
+    .amenity-tag {
+      font-size: 0.65rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: rgba(200,216,192,0.7);
+      border: 1px solid rgba(200,216,192,0.2);
+      padding: 0.2rem 0.6rem;
+    }
+
+    /* EXPERIENCES */
+    .experiences { background: var(--warm); }
+    .exp-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 2rem; max-width: 1200px; margin: 3rem auto 0;
+    }
+    .exp-card {
+      padding: 2rem;
+      background: var(--cream);
+      border-top: 3px solid var(--sage);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .exp-card:hover { transform: translateY(-6px); border-color: var(--gold); }
+    .exp-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .exp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; font-weight: 400;
+      color: var(--forest); margin-bottom: 0.8rem;
+    }
+    .exp-desc { font-size: 0.85rem; color: #5a4535; line-height: 1.7; font-weight: 300; }
+
+    /* GALLERY */
+    .gallery-section { padding: 6rem 0; background: var(--cream); }
+    .gallery-header { text-align: center; padding: 0 3rem; margin-bottom: 3rem; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 4px;
+    }
+    .gallery-item {
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover { opacity: 0.9; }
+    .gallery-item:nth-child(1) { grid-row: 1 / 3; background: linear-gradient(135deg, #1a3a1a, #4a7a3a); font-size: 7rem; }
+    .gallery-item:nth-child(2) { background: linear-gradient(135deg, #2d3a20, #5a6a35); }
+    .gallery-item:nth-child(3) { background: linear-gradient(135deg, #1a2e2a, #3a5a50); }
+    .gallery-item:nth-child(4) { background: linear-gradient(135deg, #3a2d1a, #6a5530); }
+    .gallery-item:nth-child(5) { background: linear-gradient(135deg, #2a1a2a, #5a3a5a); }
+
+    /* TESTIMONIALS */
+    .testimonials { background: var(--forest); padding: 6rem 3rem; }
+    .test-header { text-align: center; margin-bottom: 4rem; }
+    .test-header .section-title { color: var(--cream); }
+    .test-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; max-width: 1100px; margin: 0 auto;
+    }
+    .test-card {
+      padding: 2.5rem;
+      border: 1px solid rgba(122,158,110,0.2);
+      position: relative;
+    }
+    .test-card::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem; line-height: 0.5;
+      color: var(--gold); opacity: 0.3;
+      position: absolute; top: 1.5rem; left: 1.5rem;
+    }
+    .test-stars { color: var(--gold); margin-bottom: 1rem; font-size: 0.8rem; }
+    .test-text {
+      font-size: 0.9rem; line-height: 1.8;
+      color: var(--mist); font-weight: 300;
+      font-style: italic; margin-bottom: 1.5rem;
+    }
+    .test-author { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage); }
+
+    /* BOOKING */
+    .booking-section {
+      background: var(--cream);
+      padding: 6rem 3rem;
+    }
+    .booking-inner {
+      max-width: 900px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: start;
+    }
+    .booking-info .section-title { margin-bottom: 1rem; }
+    .booking-info p { font-size: 0.95rem; color: #5a4535; line-height: 1.8; font-weight: 300; margin-bottom: 2rem; }
+    .contact-items { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      font-size: 0.9rem; color: var(--moss);
+    }
+    .contact-item span:first-child { font-size: 1.2rem; }
+    .booking-form { background: var(--forest); padding: 2.5rem; }
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; color: var(--cream);
+      margin-bottom: 1.5rem; font-weight: 300;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--mist); margin-bottom: 0.4rem;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.8rem 1rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(122,158,110,0.3);
+      color: var(--cream); font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem; outline: none;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group select option { background: var(--forest); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .submit-btn {
+      width: 100%; padding: 1rem;
+      background: var(--gold); color: var(--forest);
+      border: none; font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.3s;
+      margin-top: 0.5rem;
+    }
+    .submit-btn:hover { background: var(--cream); }
+
+    /* FOOTER */
+    footer {
+      background: #0f1a0f; padding: 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: var(--cream); font-weight: 300;
+    }
+    .footer-logo span { color: var(--gold); font-style: italic; }
+    .footer-text { font-size: 0.75rem; color: rgba(200,216,192,0.4); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a {
+      font-size: 0.75rem; color: rgba(200,216,192,0.5);
+      text-decoration: none; letter-spacing: 0.1em;
+      text-transform: uppercase; transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* CHAT WIDGET */
+    .chat-btn {
+      position: fixed; bottom: 2rem; right: 2rem;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: var(--gold); border: none;
+      cursor: pointer; z-index: 999;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; box-shadow: 0 4px 20px rgba(196,163,90,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .chat-btn:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(196,163,90,0.6); }
+    .chat-box {
+      position: fixed; bottom: 6rem; right: 2rem;
+      width: 320px; background: var(--forest);
+      border: 1px solid rgba(122,158,110,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      z-index: 998; display: none;
+      flex-direction: column; overflow: hidden;
+    }
+    .chat-box.open { display: flex; animation: slideUp 0.3s ease; }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chat-header {
+      background: var(--moss); padding: 1rem 1.2rem;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .chat-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gold); display: flex;
+      align-items: center; justify-content: center; font-size: 1rem;
+    }
+    .chat-header-info h4 {
+      font-size: 0.85rem; color: var(--cream); font-weight: 500;
+    }
+    .chat-header-info p { font-size: 0.7rem; color: var(--mist); }
+    .online-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #4caf50; margin-left: auto;
+      box-shadow: 0 0 6px #4caf50;
+    }
+    .chat-messages {
+      padding: 1rem; height: 240px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+    .chat-messages::-webkit-scrollbar { width: 3px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: var(--sage); }
+    .msg {
+      max-width: 80%; padding: 0.6rem 0.9rem;
+      font-size: 0.82rem; line-height: 1.5;
+    }
+    .msg.bot {
+      background: rgba(122,158,110,0.15);
+      color: var(--mist); border-radius: 0 8px 8px 8px;
+      align-self: flex-start;
+    }
+    .msg.user {
+      background: var(--gold); color: var(--forest);
+      border-radius: 8px 8px 0 8px;
+      align-self: flex-end; font-weight: 500;
+    }
+    .typing {
+      display: flex; gap: 4px; padding: 0.6rem 0.9rem;
+      background: rgba(122,158,110,0.15);
+      width: fit-content; border-radius: 0 8px 8px 8px;
+      align-self: flex-start;
+    }
+    .typing span {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--sage); animation: typingDot 1.2s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.2s; }
+    .typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes typingDot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
+    .chat-input-area {
+      padding: 0.8rem; display: flex; gap: 0.5rem;
+      border-top: 1px solid rgba(122,158,110,0.2);
+    }
+    .chat-input {
+      flex: 1; padding: 0.6rem 0.8rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(122,158,110,0.3);
+      color: var(--cream); font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; outline: none;
+    }
+    .chat-send {
+      padding: 0.6rem 1rem; background: var(--gold);
+      border: none; color: var(--forest);
+      cursor: pointer; font-size: 0.8rem; font-weight: 500;
+      transition: background 0.2s;
+    }
+    .chat-send:hover { background: var(--cream); }
+    .quick-replies {
+      padding: 0 1rem 0.8rem;
+      display: flex; gap: 0.4rem; flex-wrap: wrap;
+    }
+    .qr {
+      font-size: 0.7rem; padding: 0.3rem 0.7rem;
+      border: 1px solid rgba(196,163,90,0.4);
+      color: var(--gold); cursor: pointer;
+      transition: all 0.2s; background: transparent;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .qr:hover { background: var(--gold); color: var(--forest); }
+
+    /* WHATSAPP */
+    .wa-btn {
+      position: fixed; bottom: 2rem; left: 2rem;
+      display: flex; align-items: center; gap: 0.7rem;
+      background: #25d366; color: white;
+      padding: 0.8rem 1.2rem; border-radius: 50px;
+      text-decoration: none; font-size: 0.8rem; font-weight: 500;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.3s; z-index: 999;
+    }
+    .wa-btn:hover { transform: translateY(-3px); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-btn { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .about { grid-template-columns: 1fr; gap: 2rem; }
+      .about-img { height: 280px; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .rooms-grid { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gallery-item:nth-child(1) { grid-row: auto; grid-column: 1 / 3; }
+      .test-grid { grid-template-columns: 1fr; }
+      .booking-inner { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+      .chat-box { width: calc(100vw - 2rem); right: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- DEMO BANNER -->
+<div style="position:fixed; top:0; left:0; right:0; z-index:9999; background:#c4a35a; color:#1a2e1a; text-align:center; padding:0.5rem 1rem; font-size:0.78rem; font-family:'DM Sans',sans-serif; font-weight:500; letter-spacing:0.05em;">
+  🏡 This is a <strong>demo website</strong> — Misty Peaks Homestay is a fictional property created to showcase our work. Interested in a website like this for your business? <a href="https://api.whatsapp.com/send?phone=919529355906" style="color:#1a2e1a; text-decoration:underline; font-weight:700;">WhatsApp us →</a>
+</div>
+<div style="height:36px"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Misty <span>Peaks</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#rooms">Rooms</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#book">Book</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Reserve Now</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="mountains">
+    <div class="mountain m1"></div>
+    <div class="mountain m2"></div>
+    <div class="mountain m3"></div>
+    <div class="mountain m4"></div>
+    <div class="mountain m5"></div>
+  </div>
+  <div class="mist-layer"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Mahabaleshwar, Maharashtra</div>
+    <h1>Misty <em>Peaks</em><br>Homestay</h1>
+    <p class="hero-sub">Where the Western Ghats meet warm hospitality</p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn-primary">Book Your Stay</a>
+      <a href="#about" class="btn-outline">Explore More</a>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Google Rating</span></div>
+  <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Happy Guests</span></div>
+  <div class="stat"><span class="stat-num">5</span><span class="stat-label">Rooms Available</span></div>
+  <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">AI Concierge</span></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about">
+    <div style="position:relative;">
+      <div class="about-img">
+        <div class="about-img-overlay"></div>
+        <div class="about-img-label">Nestled at 1,372m elevation</div>
+      </div>
+      <div class="img-accent"></div>
+    </div>
+    <div class="about-text">
+      <span class="section-tag">Our Story</span>
+      <h2 class="section-title">A home above<br>the <em>clouds</em></h2>
+      <p>Misty Peaks Homestay sits quietly in the heart of Mahabaleshwar, surrounded by strawberry farms and pine forests. Run by our family for over a decade, we offer the warmth of Maharashtrian hospitality with breathtaking valley views.</p>
+      <p>Wake up to rolling mist, sip chai on your private balcony, and let the mountains do the rest. This is not just a stay — it is an experience you will carry home.</p>
+      <div class="about-features">
+        <div class="feature-item"><div class="feature-icon">🍓</div>Fresh strawberry breakfast</div>
+        <div class="feature-item"><div class="feature-icon">🌄</div>Valley view rooms</div>
+        <div class="feature-item"><div class="feature-icon">🔥</div>Evening bonfire</div>
+        <div class="feature-item"><div class="feature-icon">🏔️</div>Guided nature walks</div>
+        <div class="feature-item"><div class="feature-icon">🍱</div>Home-cooked Marathi meals</div>
+        <div class="feature-item"><div class="feature-icon">🚗</div>Free sightseeing drops</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms" class="rooms-section">
+  <div class="rooms-header">
+    <span class="section-tag">Accommodation</span>
+    <h2 class="section-title" style="color:var(--cream)">Choose your <em>retreat</em></h2>
+    <p>Every room is designed to immerse you in the natural beauty of the Sahyadris</p>
+  </div>
+  <div class="rooms-grid">
+    <div class="room-card r1">
+      <div class="room-img">🌿</div>
+      <div class="room-overlay">
+        <div class="room-price">From ₹2,500 / night</div>
+        <div class="room-name">Forest Retreat</div>
+        <div class="room-desc">Cozy double room with garden-facing balcony</div>
+        <div class="room-amenities">
+          <span class="amenity-tag">King Bed</span>
+          <span class="amenity-tag">Balcony</span>
+          <span class="amenity-tag">Hot Water</span>
+        </div>
+      </div>
+    </div>
+    <div class="room-card r2">
+      <div class="room-img">🌅</div>
+      <div class="room-overlay">
+        <div class="room-price">From ₹3,800 / night</div>
+        <div class="room-name">Valley View Suite</div>
+        <div class="room-desc">Spacious suite with panoramic valley views</div>
+        <div class="room-amenities">
+          <span class="amenity-tag">Valley View</span>
+          <span class="amenity-tag">Sitting Area</span>
+          <span class="amenity-tag">WiFi</span>
+        </div>
+      </div>
+    </div>
+    <div class="room-card r3">
+      <div class="room-img">👨‍👩‍👧‍👦</div>
+      <div class="room-overlay">
+        <div class="room-price">From ₹5,500 / night</div>
+        <div class="room-name">Family Cottage</div>
+        <div class="room-desc">2-bedroom cottage perfect for families</div>
+        <div class="room-amenities">
+          <span class="amenity-tag">2 Bedrooms</span>
+          <span class="amenity-tag">Kitchen</span>
+          <span class="amenity-tag">Private Garden</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+<section id="experiences" class="experiences">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div style="text-align:center; max-width:600px; margin:0 auto 1rem;">
+      <span class="section-tag">What Awaits You</span>
+      <h2 class="section-title">Beyond the <em>ordinary</em></h2>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-icon">🍓</div>
+        <div class="exp-title">Strawberry Picking</div>
+        <div class="exp-desc">Walk through our private strawberry farm and pick fresh berries right off the vine.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🥾</div>
+        <div class="exp-title">Nature Treks</div>
+        <div class="exp-desc">Guided morning treks to Wilson Point for the most breathtaking sunrise in Maharashtra.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🔥</div>
+        <div class="exp-title">Bonfire Evenings</div>
+        <div class="exp-desc">Gather under the stars around a crackling bonfire with chai and bhajias.</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🍛</div>
+        <div class="exp-title">Marathi Cuisine</div>
+        <div class="exp-desc">Authentic home-cooked Maharashtrian thalis made with local, seasonal produce.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery-section">
+  <div class="gallery-header">
+    <span class="section-tag">Gallery</span>
+    <h2 class="section-title">Life at <em>Misty Peaks</em></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">🏡</div>
+    <div class="gallery-item">🌄</div>
+    <div class="gallery-item">🍓</div>
+    <div class="gallery-item">🌿</div>
+    <div class="gallery-item">🔥</div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="test-header">
+    <span class="section-tag">Guest Stories</span>
+    <h2 class="section-title">Words from our <em>guests</em></h2>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-text">"The most peaceful stay I've ever had. Waking up to mist rolling over the valley was magical. The food was incredible — just like home."</div>
+      <div class="test-author">— Priya S., Pune</div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-text">"Came for a weekend, wanted to stay forever. The owners treated us like family. The strawberry picking was a highlight for our kids!"</div>
+      <div class="test-author">— Rahul M., Mumbai</div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <div class="test-text">"Perfect escape from city chaos. The AI chat assistant helped us plan everything before arrival — so convenient. Highly recommended!"</div>
+      <div class="test-author">— Sneha K., Bangalore</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" class="booking-section">
+  <div class="booking-inner">
+    <div class="booking-info">
+      <span class="section-tag">Reservations</span>
+      <h2 class="section-title">Plan your <em>escape</em></h2>
+      <p>Fill the form or reach us directly on WhatsApp. We respond within minutes — day or night — thanks to our AI concierge.</p>
+      <div class="contact-items">
+        <div class="contact-item"><span>📞</span><span>+91 95293 55906</span></div>
+        <div class="contact-item"><span>💬</span><span>WhatsApp same number</span></div>
+        <div class="contact-item"><span>📍</span><span>Old Mahabaleshwar Road, Nakinda Village</span></div>
+        <div class="contact-item"><span>✉️</span><span>stay@mistypeaks.in</span></div>
+      </div>
+    </div>
+    <div class="booking-form">
+      <div class="form-title">Check Availability</div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Check In</label>
+          <input type="date"/>
+        </div>
+        <div class="form-group">
+          <label>Check Out</label>
+          <input type="date"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Room Type</label>
+        <select>
+          <option>Forest Retreat — ₹2,500/night</option>
+          <option>Valley View Suite — ₹3,800/night</option>
+          <option>Family Cottage — ₹5,500/night</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Number of Guests</label>
+        <input type="number" placeholder="2" min="1" max="10"/>
+      </div>
+      <button class="submit-btn" onclick="alert('Thank you! We will confirm your booking on WhatsApp within minutes.')">Check Availability →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Misty <span>Peaks</span> Homestay</div>
+  <div class="footer-text">© 2026 Misty Peaks Homestay, Mahabaleshwar</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#rooms">Rooms</a>
+    <a href="#book">Book</a>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="wa-btn" href="https://api.whatsapp.com/send?phone=919529355906" target="_blank">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Book on WhatsApp
+</a>
+
+<!-- AI CHAT -->
+<button class="chat-btn" onclick="toggleChat()" title="Chat with us">💬</button>
+<div class="chat-box" id="chatBox">
+  <div class="chat-header">
+    <div class="chat-avatar">🏡</div>
+    <div class="chat-header-info">
+      <h4>Misty Peaks AI</h4>
+      <p>Instant replies, 24/7</p>
+    </div>
+    <div class="online-dot"></div>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">Namaste! 🙏 Welcome to Misty Peaks Homestay. How can I help you today?</div>
+  </div>
+  <div class="quick-replies" id="quickReplies">
+    <button class="qr" onclick="quickReply('Room availability')">Room availability</button>
+    <button class="qr" onclick="quickReply('Pricing')">Pricing</button>
+    <button class="qr" onclick="quickReply('How to reach')">How to reach</button>
+  </div>
+  <div class="chat-input-area">
+    <input class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendMsg()"/>
+    <button class="chat-send" onclick="sendMsg()">Send</button>
+  </div>
+</div>
+
+<script>
+  const responses = {
+    'room availability': "We have 3 room types available:\n🌿 Forest Retreat — ₹2,500/night\n🌅 Valley View Suite — ₹3,800/night\n👨‍👩‍👧‍👦 Family Cottage — ₹5,500/night\n\nShall I check availability for specific dates?",
+    'pricing': "Our pricing:\n• Forest Retreat: ₹2,500/night\n• Valley View Suite: ₹3,800/night\n• Family Cottage: ₹5,500/night\n\nAll include breakfast and bonfire evening. Would you like to book?",
+    'how to reach': "We are on Old Mahabaleshwar Road, Nakinda Village — just 3km from the main market.\n\n📍 Share your location on WhatsApp and we'll send exact directions. We also offer a free pickup from the bus stand!",
+    'default': "Thank you for your message! Our team will respond shortly. For instant help, WhatsApp us at +91 95293 55906. 🙏"
+  };
+
+  function toggleChat() {
+    const box = document.getElementById('chatBox');
+    box.classList.toggle('open');
+  }
+
+  function sendMsg() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    addMsg(text, 'user');
+    input.value = '';
+    document.getElementById('quickReplies').style.display = 'none';
+    showTyping();
+    setTimeout(() => {
+      removeTyping();
+      const key = text.toLowerCase();
+      let reply = responses['default'];
+      for (const k in responses) {
+        if (key.includes(k)) { reply = responses[k]; break; }
+      }
+      addMsg(reply, 'bot');
+    }, 1200);
+  }
+
+  function quickReply(text) {
+    document.getElementById('chatInput').value = text;
+    sendMsg();
+  }
+
+  function addMsg(text, type) {
+    const messages = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = `msg ${type}`;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function showTyping() {
+    const messages = document.getElementById('chatMessages');
+    const div = document.createElement('div');
+    div.className = 'typing'; div.id = 'typing';
+    div.innerHTML = '<span></span><span></span><span></span>';
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function removeTyping() {
+    const t = document.getElementById('typing');
+    if (t) t.remove();
+  }
+</script>
+</body>
+</html>
